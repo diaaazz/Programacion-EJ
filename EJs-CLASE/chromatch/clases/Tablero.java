@@ -67,7 +67,7 @@ public class Tablero {
 
         System.out.println(lineaSeparar("┌", "┐"));
         for (int i = 0; i < this.tablero.length ; i++) {
-            System.out.printf("%-2d│ ", i);
+            System.out.printf("%-2d│ ", i + 1);
 
             for (int j = 0; j < this.tablero[i].length ; j++) {
                 actual = this.tablero[i][j];
