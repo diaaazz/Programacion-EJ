@@ -27,7 +27,7 @@ public class Ejercicio38 {
 
         System.out.print("Introduzca la posicion del alfil, ej e2: ");
         posicion = entrada.nextLine();
-        fila = Integer.parseInt( String.valueOf(posicion.charAt(1)) );
+                                    fila = Integer.parseInt( String.valueOf(posicion.charAt(1)) );
         for (int i = 0; i < COLUMNAS; i++) {
             if (posicion.toUpperCase().charAt(0) == COLUMNA_LETRAS[i]){
                 columna = i;
