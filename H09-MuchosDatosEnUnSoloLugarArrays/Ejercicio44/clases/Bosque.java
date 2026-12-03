@@ -69,7 +69,7 @@ public class Bosque {
 
 
 
-        }
+            }
 
         for (int i = 0; i < this.mapa.length ; i++) {
             for (int j = 0; j < this.mapa[i].length ; j++) {
