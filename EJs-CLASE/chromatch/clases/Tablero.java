@@ -1,0 +1,100 @@
+package clases;
+
+public class Tablero {
+    private final int VACIO = 0;
+
+    private final String SIMBOLO_FICHA = "\u25CF";
+    private final String SIMBOLO_VACIO = "\u25A1";
+
+    private final int MINIMO = 5;
+    private final int MAXIMO = 10;
+
+    private final String RESET = "\u001B[0m";
+    private final String BORRAR = "\u001B[H\u001B[2J";
+
+
+
+    private final String[] COLORES = {
+            "\u001B[90m",
+            "\u001B[91m",
+            "\u001B[94m",
+            "\u001B[92m",
+            "\u001B[93m",
+            "\u001B[95m"
+    };
+
+    private int[][] tablero ;
+
+    public Tablero(int n) {
+        this.tablero = generarTablero(n);
+    }
+
+    private int[][] generarTablero(int n) {
+        int[][] vector;
+
+        if ((n < MINIMO)||(n > MAXIMO)) {
+            throw new IllegalArgumentException("Los valores deben estar entre 5 y 10");
+        }
+        vector = new int[n][n];
+
+        return vector;
+    }
+
+    public void rellenarHuecos() {
+
+        for (int i = 0; i < this.tablero.length; i++) {
+            for (int j = 0; j < this.tablero[i].length; j++) {
+                if (this.tablero[i][j] == VACIO) {
+                    this.tablero[i][j] = numeroAleatorio(1,5);
+                }
+            }
+        }
+
+    }
+
+    private int numeroAleatorio(int min, int max) {
+        return (int) (Math.random() * (max - min + 1)) + min;
+    }
+
+    public void mostrarTablero() {
+
+        int actual;
+        System.out.print("   ");
+        for (int i = 0; i < this.tablero[0].length ; i++) {
+            System.out.printf("%2c", i + 65);
+        }
+        System.out.println();
+
+        System.out.println(lineaSeparar("┌", "┐"));
+        for (int i = 0; i < this.tablero.length ; i++) {
+            System.out.printf("%-2d│ ", i);
+
+            for (int j = 0; j < this.tablero[i].length ; j++) {
+                actual = this.tablero[i][j];
+                System.out.printf("%s%s ", COLORES[actual], actual > 0 ? SIMBOLO_FICHA : SIMBOLO_VACIO );
+
+            }
+
+            System.out.println(RESET + "│");
+
+        }
+        System.out.print(lineaSeparar("\u2514", "\u2518"));
+    }
+
+    private String lineaSeparar(String ini, String fin) {
+        String cadena = "  " + ini;
+        for (int i = 0; i < this.tablero[0].length ; i++) {
+            cadena+= "──";
+        }
+        cadena += "─" + fin;
+        return cadena;
+    }
+
+
+
+
+
+
+
+
+}
