@@ -12,8 +12,6 @@ public class Tablero {
     private final String RESET = "\u001B[0m";
     private final String BORRAR = "\u001B[H\u001B[2J";
 
-
-
     private final String[] COLORES = {
             "\u001B[90m",
             "\u001B[91m",
@@ -40,6 +38,46 @@ public class Tablero {
         return vector;
     }
 
+    private int numeroAleatorio(int min, int max) {
+        return (int) (Math.random() * (max - min + 1)) + min;
+    }
+
+    public int getDimension() {
+        return this.tablero.length;
+    }
+
+    public boolean checkCoordenadas(Coordenada cord) {
+        boolean valida = true;
+
+        if (cord.getColumna() < 0 || cord.getColumna() >= getDimension()) {
+            valida = false;
+        }
+
+        if (cord.getFila() < 0 || cord.getFila() >= getDimension()) {
+            valida = false;
+        }
+
+        return valida;
+    }
+
+    public boolean esVacia (Coordenada cord) {
+        boolean vacia = false;
+
+        if (this.tablero[cord.getFila()][cord.getColumna()] == VACIO) {
+            vacia = true;
+        }
+
+        return vacia;
+    }
+
+    private void colocarFicha(Coordenada cord) {
+
+        if (checkCoordenadas(cord) && esVacia(cord)) {
+            this.tablero[cord.getFila()][cord.getColumna()] = numeroAleatorio(1,5);
+        }
+
+    }
+
     public void rellenarHuecos() {
 
         for (int i = 0; i < this.tablero.length; i++) {
@@ -50,10 +88,6 @@ public class Tablero {
             }
         }
 
-    }
-
-    private int numeroAleatorio(int min, int max) {
-        return (int) (Math.random() * (max - min + 1)) + min;
     }
 
     public void mostrarTablero() {
@@ -78,7 +112,7 @@ public class Tablero {
             System.out.println(RESET + "│");
 
         }
-        System.out.print(lineaSeparar("\u2514", "\u2518"));
+        System.out.print(lineaSeparar("└", "┘"));
     }
 
     private String lineaSeparar(String ini, String fin) {
@@ -90,11 +124,9 @@ public class Tablero {
         return cadena;
     }
 
-
-
-
-
-
+    public int obtenerFicha(Coordenada cord) {
+        return this.tablero[cord.getFila()][cord.getColumna()];
+    }
 
 
 }
