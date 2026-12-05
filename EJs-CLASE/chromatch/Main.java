@@ -2,24 +2,30 @@ import clases.Coordenada;
 import clases.Partida;
 import clases.Tablero;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
+
+    private static final int DIMENSION = 8;
+
     public static void main(String[] args) {
-        Tablero tablero = new Tablero(5);
-        Coordenada cord = new Coordenada("c2");
-        Partida p = new Partida("david", 6);
 
         Scanner entrada = new Scanner(System.in);
 
-        p.mostrar();
+        try {
+            jugarPartida(entrada, iniciarPartida(entrada));
+        }catch (InputMismatchException ime ) {
+            System.out.println("TIPO DE DATO INCORRECTO");
+        }
 
 
+        System.out.println();
         entrada.close();
 
     }
 
-    private static Coordenada[] leerMovimiento(Scanner entrada, Tablero tablero) {
+    private static Coordenada[] leerMovimiento(Scanner entrada) {
         String[] coordenadas;
         String linea;
         boolean valido = true;
@@ -28,40 +34,65 @@ public class Main {
         Coordenada[] vector = new Coordenada[2];
 
 
-        do {
 
-            System.out.print("Movimiento > ");
-            linea = entrada.nextLine();
+        System.out.print("Movimiento > ");
+        linea = entrada.nextLine();
 
-            valido = !linea.equalsIgnoreCase("Q");
+        valido = !linea.equalsIgnoreCase("Q");
 
-            if (valido) {
+        if (valido) {
 
-                coordenadas = linea.split(" ");
+            coordenadas = linea.split(" ");
 
-                if (coordenadas.length != 2) {
-                    System.out.printf("Deben introducirse dos coordenadas\n");
-                }else {
+            if (coordenadas.length != 2) {
+                System.out.println("Deben introducirse dos coordenadas");
+            }else {
 
-                    try {
-                        origen = new Coordenada( coordenadas[0] );
-                        destino = new Coordenada( coordenadas[1] );
+                try {
+                    origen = new Coordenada( coordenadas[0] );
+                    destino = new Coordenada( coordenadas[1] );
 
-                        System.out.println("Origen: " + origen);
-                        System.out.println("Destino: " + destino);
+                    System.out.println("Origen: " + origen);
+                    System.out.println("Destino: " + destino);
 
-                    } catch (IllegalArgumentException iae) {
-                        System.out.println(iae.getMessage());
-                    }
-
+                } catch (IllegalArgumentException iae) {
+                    System.out.println(iae.getMessage());
                 }
 
             }
 
-        }while (valido);
+        }else {
+            vector = null;
+        }
+
 
         return vector;
     }
+
+    private static Partida iniciarPartida(Scanner entrada) {
+        String nombre;
+
+        System.out.print("Introduce tu nombre de usario: ");
+        nombre = entrada.next();
+
+        return new Partida(nombre, DIMENSION);
+    }
+
+    private static void jugarPartida(Scanner entrada, Partida partida) {
+        Coordenada[] movimiento;
+
+        // limpiar los espacios
+        entrada.nextLine();
+        do {
+
+            movimiento = leerMovimiento(entrada);
+
+        }while (movimiento != null);
+
+
+
+    }
+
 
 }
 
