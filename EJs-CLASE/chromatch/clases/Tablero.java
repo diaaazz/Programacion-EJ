@@ -115,7 +115,7 @@ public class Tablero {
         System.out.print(lineaSeparar("└", "┘"));
     }
 
-    private String lineaSeparar(String ini, String fin) {
+    String lineaSeparar(String ini, String fin) {
         String cadena = "  " + ini;
         for (int i = 0; i < this.tablero[0].length ; i++) {
             cadena+= "──";

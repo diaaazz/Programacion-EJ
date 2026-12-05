@@ -1,16 +1,18 @@
 import clases.Coordenada;
+import clases.Partida;
 import clases.Tablero;
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Tablero tablero = new Tablero(10);
+        Tablero tablero = new Tablero(5);
         Coordenada cord = new Coordenada("c2");
+        Partida p = new Partida("david", 6);
 
         Scanner entrada = new Scanner(System.in);
 
-        leerMovimiento(entrada, tablero);
+        p.mostrar();
 
 
         entrada.close();
