@@ -54,7 +54,8 @@ public class Main {
 
                     System.out.println("Origen: " + origen);
                     System.out.println("Destino: " + destino);
-
+                    vector[0] = origen;
+                    vector[1] = destino;
                 } catch (IllegalArgumentException iae) {
                     System.out.println(iae.getMessage());
                 }
@@ -85,7 +86,9 @@ public class Main {
         entrada.nextLine();
         do {
 
+            partida.mostrar();
             movimiento = leerMovimiento(entrada);
+            partida.realizarMovimiento(movimiento[0], movimiento[1]);
 
         }while (movimiento != null);
 
