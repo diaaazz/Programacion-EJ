@@ -100,8 +100,12 @@ public class Tablero {
             this.tablero[fila][columna] = numeroAleatorio(1,5);
         }
 
-        if (checkCoordenadas(cord) && esVacia(cord)) {
-            this.tablero[cord.getFila()][cord.getColumna()] = numeroAleatorio(1,5);
+    }
+
+    private void colocarFicha(Coordenada cord, int i) {
+
+        if (checkCoordenadas(cord)) {
+            this.tablero[cord.getFila()][cord.getColumna()] = i;
         }
 
     }
