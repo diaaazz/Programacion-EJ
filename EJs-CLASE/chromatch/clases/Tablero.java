@@ -154,6 +154,10 @@ public class Tablero {
         return cadena;
     }
 
+    public int obtenerFicha(int fila, int columna) {
+        return this.tablero[fila][columna];
+    }
+
     public int obtenerFicha(Coordenada cord) {
         return this.tablero[cord.getFila()][cord.getColumna()];
     }
