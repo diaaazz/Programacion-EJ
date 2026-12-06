@@ -134,7 +134,7 @@ public class Tablero {
             System.out.printf("%-2d│ ", i + 1);
 
             for (int j = 0; j < this.tablero[i].length ; j++) {
-                actual = this.tablero[i][j];
+                actual = obtenerFicha(i,j);
                 System.out.printf("%s%s ", COLORES[actual], actual > 0 ? SIMBOLO_FICHA : SIMBOLO_VACIO );
 
             }
