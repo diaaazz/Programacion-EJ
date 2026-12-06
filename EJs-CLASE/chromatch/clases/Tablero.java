@@ -114,9 +114,7 @@ public class Tablero {
 
         for (int i = 0; i < this.tablero.length; i++) {
             for (int j = 0; j < this.tablero[i].length; j++) {
-                if (this.tablero[i][j] == VACIO) {
-                    this.tablero[i][j] = numeroAleatorio(1,5);
-                }
+                colocarFicha(i, j);
             }
         }
 
