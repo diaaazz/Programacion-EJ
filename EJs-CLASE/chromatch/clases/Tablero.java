@@ -74,6 +74,16 @@ public class Tablero {
         return valida;
     }
 
+    public boolean esVacia (int fila, int columna) {
+        boolean vacia = false;
+
+        if (this.tablero[fila][columna] == VACIO) {
+            vacia = true;
+        }
+
+        return vacia;
+    }
+
     public boolean esVacia (Coordenada cord) {
         boolean vacia = false;
 
