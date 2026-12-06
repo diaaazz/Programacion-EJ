@@ -94,7 +94,11 @@ public class Tablero {
         return vacia;
     }
 
-    private void colocarFicha(Coordenada cord) {
+    private void colocarFicha(int fila, int columna) {
+
+        if (checkCoordenadas(fila, columna) && esVacia(fila, columna)) {
+            this.tablero[fila][columna] = numeroAleatorio(1,5);
+        }
 
         if (checkCoordenadas(cord) && esVacia(cord)) {
             this.tablero[cord.getFila()][cord.getColumna()] = numeroAleatorio(1,5);
