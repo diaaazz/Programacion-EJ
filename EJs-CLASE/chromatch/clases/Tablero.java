@@ -46,6 +46,20 @@ public class Tablero {
         return this.tablero.length;
     }
 
+    public boolean checkCoordenadas(int fila, int columna) {
+        boolean valida = true;
+
+        if (columna < 0 || columna >= getDimension()) {
+            valida = false;
+        }
+
+        if (fila < 0 || fila >= getDimension()) {
+            valida = false;
+        }
+
+        return valida;
+    }
+
     public boolean checkCoordenadas(Coordenada cord) {
         boolean valida = true;
 
