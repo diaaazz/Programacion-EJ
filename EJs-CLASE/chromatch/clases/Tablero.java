@@ -162,5 +162,24 @@ public class Tablero {
         return this.tablero[cord.getFila()][cord.getColumna()];
     }
 
+    private boolean sonAdyacentes(Coordenada a, Coordenada b) {
+        int n = a.getFila() - 1;
+        int s = a.getFila() + 1;
+        int e = a.getColumna() + 1;
+        int o = a.getColumna() - 1;
+        return (b.getColumna() == a.getColumna() && (b.getFila() == n || b.getFila() == s)) || (b.getFila() == a.getFila() && (b.getColumna() == e || b.getColumna() == o));
+    }
+
+    void intercambiarFichas(Coordenada a, Coordenada b) {
+        int copia = obtenerFicha(a);
+
+        if (sonAdyacentes(a,b)) {
+            colocarFicha(a, obtenerFicha(b));
+            colocarFicha(b, copia);
+        }else {
+            throw new IllegalArgumentException("Las coordenadas deben ser adyaccentes");
+        }
+
+    }
 
 }
