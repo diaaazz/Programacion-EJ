@@ -262,6 +262,18 @@ public class Tablero {
 
     }
 
+    public void eliminarFichas() {
+        boolean[][] tableroComprobado = detectarCombinaciones();
+
+        for (int i = 0; i < getDimension() ; i++) {
+            for (int j = 0; j < getDimension(); j++) {
+                if (tableroComprobado[i][j]) {
+                    this.tablero[i][j] = VACIO;
+                }
+            }
+        }
+
+    }
 
 
 }
