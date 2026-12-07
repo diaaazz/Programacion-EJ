@@ -262,18 +262,23 @@ public class Tablero {
 
     }
 
-    public void eliminarFichas() {
-        boolean[][] tableroComprobado = detectarCombinaciones();
+    public int eliminarFichas(boolean[][] marcadas) {
+        int contador = 0;
 
-        for (int i = 0; i < getDimension() ; i++) {
+        for (int i = 0; i < getDimension(); i++) {
             for (int j = 0; j < getDimension(); j++) {
-                if (tableroComprobado[i][j]) {
+                if (marcadas[i][j] && !esVacia(i, j)) {
                     this.tablero[i][j] = VACIO;
+                    contador++;
                 }
             }
         }
 
+        return contador;
     }
 
+    public int resolverCombinaciones() {
+        return eliminarFichas(detectarCombinaciones());
+    }
 
 }
