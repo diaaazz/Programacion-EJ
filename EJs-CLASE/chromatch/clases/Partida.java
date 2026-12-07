@@ -26,7 +26,7 @@ public class Partida {
         System.out.print(" ");
         System.out.println(tablero.lineaSeparar("", ""));
         tablero.mostrarTablero();
-        System.out.println();
+
 
     }
 
