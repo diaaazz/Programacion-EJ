@@ -248,6 +248,20 @@ public class Tablero {
         return comprobarTablero;
     }
 
+    private boolean[][] detectarCombinaciones() {
+        boolean[][] comprobarTablero = detectarCombinacionesHorizontales();
+        boolean[][] comprobarVertical = detectarCombinacionesVerticales();
+
+        for (int i = 0; i < getDimension() ; i++) {
+            for (int j = 0; j < getDimension(); j++) {
+                comprobarTablero[i][j] = comprobarTablero[i][j] || comprobarVertical[i][j];
+            }
+        }
+
+        return comprobarTablero;
+
+    }
+
 
 
 }
