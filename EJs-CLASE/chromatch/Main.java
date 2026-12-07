@@ -88,7 +88,10 @@ public class Main {
             try {
                 partida.mostrar();
                 movimiento = leerMovimiento(entrada);
-                partida.realizarMovimiento(movimiento[0], movimiento[1]);
+                System.out.printf("Fichas eliminadas: %d", partida.realizarMovimiento(movimiento[0], movimiento[1])); ;
+
+
+                System.out.println();
 
             }catch (IllegalArgumentException iae) {
                 System.out.println(iae.getMessage());
