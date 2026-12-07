@@ -30,8 +30,9 @@ public class Partida {
 
     }
 
-    public void realizarMovimiento(Coordenada a, Coordenada b) {
+    public int realizarMovimiento(Coordenada a, Coordenada b) {
         tablero.intercambiarFichas(a, b);
+        return tablero.resolverCombinaciones();
     }
 
 }
