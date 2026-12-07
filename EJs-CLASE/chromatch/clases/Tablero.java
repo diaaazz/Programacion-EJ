@@ -216,5 +216,48 @@ public class Tablero {
 
         return comprobarTablero;
     }
-    
+
+    public boolean[][] detectarCombinacionesVerticales() {
+        boolean[][] comprobarTablero = new boolean[getDimension()][getDimension()];
+        int contador;
+
+        for (int i = 0; i < getDimension() ; i++) {
+            contador = 1;
+            for (int j = 1; j < getDimension() ; j++) {
+
+                if ((!esVacia(j,i)) && (obtenerFicha(j,i) == obtenerFicha(j - 1, i))) {
+                    contador++;
+                }else {
+                    if (contador >= 3) {
+                        for (int k = 1; k <= contador; k++) {
+                            comprobarTablero[j - k][i] = true;
+                        }
+                    }
+                    contador = 1;
+                }
+
+            }
+
+            if (contador >= 3) {
+                for (int k = 1; k <= contador; k++) {
+                    comprobarTablero[getDimension() - k][i] = true;
+                }
+            }
+
+        }
+
+
+
+        return comprobarTablero;
+    }
+
+    public void test(boolean[][] vector) {
+        for (int i = 0; i <getDimension() ; i++) {
+            for (int j = 0; j <getDimension() ; j++) {
+                System.out.printf("%s ", vector[i][j] ? "T" : "F");
+            }
+            System.out.println();
+        }
+    }
+
 }
