@@ -80,15 +80,19 @@ public class Main {
     }
 
     private static void jugarPartida(Scanner entrada, Partida partida) {
-        Coordenada[] movimiento;
+        Coordenada[] movimiento = null;
 
         // limpiar los espacios
         entrada.nextLine();
         do {
+            try {
+                partida.mostrar();
+                movimiento = leerMovimiento(entrada);
+                partida.realizarMovimiento(movimiento[0], movimiento[1]);
 
-            partida.mostrar();
-            movimiento = leerMovimiento(entrada);
-            partida.realizarMovimiento(movimiento[0], movimiento[1]);
+            }catch (IllegalArgumentException iae) {
+                System.out.println(iae.getMessage());
+            }
 
         }while (movimiento != null);
 
