@@ -182,4 +182,39 @@ public class Tablero {
 
     }
 
+    private boolean[][] detectarCombinacionesHorizontales() {
+        boolean[][] comprobarTablero = new boolean[getDimension()][getDimension()];
+        int fichaAnterior ;
+        int contador;
+
+        for (int i = 0; i < getDimension() ; i++) {
+            contador = 1;
+            fichaAnterior = obtenerFicha(i,0);
+            for (int j = 1; j < getDimension() ; j++) {
+
+                if ((!esVacia(i,j)) && (obtenerFicha(i,j) == fichaAnterior)) {
+                    contador++;
+                }else {
+
+                    if (contador >= 3) {
+                        for (; contador > 0; contador--) {
+                            comprobarTablero[i][j - contador] = true;
+                        }
+                    }
+
+                    contador = 1;
+                    comprobarTablero[i][j] = false;
+                }
+
+                fichaAnterior = obtenerFicha(i,j);
+
+            }
+
+        }
+
+
+
+        return comprobarTablero;
+    }
+    
 }
