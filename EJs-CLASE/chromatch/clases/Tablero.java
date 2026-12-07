@@ -142,7 +142,7 @@ public class Tablero {
             System.out.println(RESET + "│");
 
         }
-        System.out.print(lineaSeparar("└", "┘"));
+        System.out.println(lineaSeparar("└", "┘"));
     }
 
     String lineaSeparar(String ini, String fin) {
@@ -170,7 +170,7 @@ public class Tablero {
         return (b.getColumna() == a.getColumna() && (b.getFila() == n || b.getFila() == s)) || (b.getFila() == a.getFila() && (b.getColumna() == e || b.getColumna() == o));
     }
 
-    void intercambiarFichas(Coordenada a, Coordenada b) {
+    public void intercambiarFichas(Coordenada a, Coordenada b) {
         int copia = obtenerFicha(a);
 
         if (sonAdyacentes(a,b)) {
@@ -184,40 +184,37 @@ public class Tablero {
 
     private boolean[][] detectarCombinacionesHorizontales() {
         boolean[][] comprobarTablero = new boolean[getDimension()][getDimension()];
-        int fichaAnterior ;
         int contador;
 
         for (int i = 0; i < getDimension() ; i++) {
             contador = 1;
-            fichaAnterior = obtenerFicha(i,0);
             for (int j = 1; j < getDimension() ; j++) {
 
-                if ((!esVacia(i,j)) && (obtenerFicha(i,j) == fichaAnterior)) {
+                if ((!esVacia(i,j)) && (obtenerFicha(i,j) == obtenerFicha(i, j - 1))) {
                     contador++;
                 }else {
-
                     if (contador >= 3) {
-                        for (; contador > 0; contador--) {
-                            comprobarTablero[i][j - contador] = true;
+                        for (int k = 1; k <= contador; k++) {
+                            comprobarTablero[i][j - k] = true;
                         }
                     }
-
                     contador = 1;
-                    comprobarTablero[i][j] = false;
                 }
 
-                fichaAnterior = obtenerFicha(i,j);
+            }
 
+            if (contador >= 3) {
+                for (int k = 1; k <= contador; k++) {
+                    comprobarTablero[i][getDimension() - k] = true;
+                }
             }
 
         }
 
-
-
         return comprobarTablero;
     }
 
-    public boolean[][] detectarCombinacionesVerticales() {
+    private boolean[][] detectarCombinacionesVerticales() {
         boolean[][] comprobarTablero = new boolean[getDimension()][getDimension()];
         int contador;
 
@@ -251,13 +248,6 @@ public class Tablero {
         return comprobarTablero;
     }
 
-    public void test(boolean[][] vector) {
-        for (int i = 0; i <getDimension() ; i++) {
-            for (int j = 0; j <getDimension() ; j++) {
-                System.out.printf("%s ", vector[i][j] ? "T" : "F");
-            }
-            System.out.println();
-        }
-    }
+
 
 }
