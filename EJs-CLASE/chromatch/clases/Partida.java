@@ -2,6 +2,8 @@ package clases;
 
 public class Partida {
 
+    private static final int PUNTOS_FICHA = 10;
+
     private String nombre;
     private int puntuacion;
     private Tablero tablero;
@@ -31,8 +33,11 @@ public class Partida {
     }
 
     public int realizarMovimiento(Coordenada a, Coordenada b) {
+        int eliminadas;
         tablero.intercambiarFichas(a, b);
-        return tablero.resolverCombinaciones();
+        eliminadas = tablero.resolverCombinaciones();
+        puntuacion = eliminadas * PUNTOS_FICHA;
+        return eliminadas;
     }
 
 }
