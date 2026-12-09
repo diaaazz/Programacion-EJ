@@ -278,7 +278,9 @@ public class Tablero {
     }
 
     public int resolverCombinaciones() {
-        return eliminarFichas(detectarCombinaciones());
+        int eliminadas = eliminarFichas(detectarCombinaciones());
+        aplicarGravedad();
+        return eliminadas;
     }
 
     public void aplicarGravedad() {
