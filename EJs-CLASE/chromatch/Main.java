@@ -97,7 +97,7 @@ public class Main {
                 System.out.println(iae.getMessage());
             }
 
-        }while (movimiento != null);
+        }while (movimiento != null && !partida.haFinalizado());
 
 
 
