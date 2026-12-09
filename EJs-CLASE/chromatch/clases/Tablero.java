@@ -281,4 +281,25 @@ public class Tablero {
         return eliminarFichas(detectarCombinaciones());
     }
 
+    public void aplicarGravedad() {
+
+        for (int i = 1; i < getDimension() ; i++) {
+            for (int j = 0; j < getDimension() ; j++) {
+
+                if (esVacia(i,j)) {
+
+                    for (int k = getDimension() - 1; k > 0 ; k--) {
+                        if (esVacia(k,j )) {
+                            this.tablero[k][j] = this.tablero[k - 1][j];
+                            this.tablero[k - 1][j] = VACIO;
+                        }
+                    }
+
+                }
+
+            }
+        }
+
+
+    }
 }
