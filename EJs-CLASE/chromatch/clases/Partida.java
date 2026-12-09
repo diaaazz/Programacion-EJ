@@ -90,7 +90,7 @@ public class Partida {
     }
 
     public boolean haFinalizado() {
-        return movimientosRestantes <= 0;
+        return movimientosRestantes <= 0 || haGanado();
     }
 
 }
