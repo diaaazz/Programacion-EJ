@@ -73,10 +73,10 @@ public class Main {
     private static Partida iniciarPartida(Scanner entrada) {
         String nombre;
 
-        System.out.print("Introduce tu nombre de usario: ");
+        System.out.print("Introduce tu nombre de usuario: ");
         nombre = entrada.next();
 
-        return new Partida(nombre, DIMENSION);
+        return new Partida(nombre, DIMENSION, 1000, 25);
     }
 
     private static void jugarPartida(Scanner entrada, Partida partida) {
