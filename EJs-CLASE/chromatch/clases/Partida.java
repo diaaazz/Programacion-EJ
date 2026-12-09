@@ -11,6 +11,7 @@ public class Partida {
     public Partida(String nombre, int dimension) {
         tablero = new Tablero(dimension);
         tablero.rellenarHuecos();
+        tablero.resolverCombinaciones();
 
         this.nombre = nombre;
         this.puntuacion = 0;
