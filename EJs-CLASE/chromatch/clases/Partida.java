@@ -37,7 +37,7 @@ public class Partida {
         int eliminadas;
         tablero.intercambiarFichas(a, b);
         eliminadas = tablero.resolverCombinaciones();
-        puntuacion = eliminadas * PUNTOS_FICHA;
+        this.puntuacion += eliminadas * PUNTOS_FICHA;
         return eliminadas;
     }
 
