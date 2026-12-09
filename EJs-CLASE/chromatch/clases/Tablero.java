@@ -282,35 +282,37 @@ public class Tablero {
     }
 
     public int resolverCombinaciones() {
-        int eliminadas = eliminarFichas(detectarCombinaciones());
-        aplicarGravedad();
-        return eliminadas;
+        int total = 0;
+        int eliminadas;
+
+        do {
+            eliminadas = eliminarFichas(detectarCombinaciones());
+            aplicarGravedad();
+            rellenarHuecos();
+            total += eliminadas;
+        } while (eliminadas > 0);
+
+        return total;
     }
 
-    private void aplicarGravedad() {
-        boolean hayHuecos = true;
-        do {
-            for (int i = 1; i < getDimension() ; i++) {
-                for (int j = 0; j < getDimension() ; j++) {
+    public void aplicarGravedad() {
 
-                    if (esVacia(i,j)) {
+        for (int i = 1; i < getDimension() ; i++) {
+            for (int j = 0; j < getDimension() ; j++) {
 
-                        for (int k = getDimension() - 1; k > 0 ; k--) {
-                            if (esVacia(k,j )) {
-                                this.tablero[k][j] = this.tablero[k - 1][j];
-                                this.tablero[k - 1][j] = VACIO;
-                            }
+                if (esVacia(i,j)) {
+
+                    for (int k = getDimension() - 1; k > 0 ; k--) {
+                        if (esVacia(k,j )) {
+                            this.tablero[k][j] = this.tablero[k - 1][j];
+                            this.tablero[k - 1][j] = VACIO;
                         }
-
                     }
 
                 }
+
             }
-
-
-            hayHuecos = rellenarHuecos();
-        }while (hayHuecos);
-
+        }
 
     }
 
