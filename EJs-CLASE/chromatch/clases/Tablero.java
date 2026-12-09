@@ -110,14 +110,18 @@ public class Tablero {
 
     }
 
-    public void rellenarHuecos() {
+    public boolean rellenarHuecos() {
+        boolean casillaRellenada = false;
 
         for (int i = 0; i < this.tablero.length; i++) {
             for (int j = 0; j < this.tablero[i].length; j++) {
-                colocarFicha(i, j);
+                if (esVacia(i,j)) {
+                    colocarFicha(i, j);
+                    casillaRellenada = true;
+                }
             }
         }
-
+        return casillaRellenada;
     }
 
     public void mostrarTablero() {
@@ -283,25 +287,33 @@ public class Tablero {
         return eliminadas;
     }
 
-    public void aplicarGravedad() {
+    private void aplicarGravedad() {
+        boolean hayHuecos = true;
+        do {
+            for (int i = 1; i < getDimension() ; i++) {
+                for (int j = 0; j < getDimension() ; j++) {
 
-        for (int i = 1; i < getDimension() ; i++) {
-            for (int j = 0; j < getDimension() ; j++) {
+                    if (esVacia(i,j)) {
 
-                if (esVacia(i,j)) {
-
-                    for (int k = getDimension() - 1; k > 0 ; k--) {
-                        if (esVacia(k,j )) {
-                            this.tablero[k][j] = this.tablero[k - 1][j];
-                            this.tablero[k - 1][j] = VACIO;
+                        for (int k = getDimension() - 1; k > 0 ; k--) {
+                            if (esVacia(k,j )) {
+                                this.tablero[k][j] = this.tablero[k - 1][j];
+                                this.tablero[k - 1][j] = VACIO;
+                            }
                         }
+
                     }
 
                 }
-
             }
-        }
+
+
+            hayHuecos = rellenarHuecos();
+        }while (hayHuecos);
 
 
     }
+
+
 }
+
