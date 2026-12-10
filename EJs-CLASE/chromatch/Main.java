@@ -52,8 +52,6 @@ public class Main {
                     origen = new Coordenada( coordenadas[0] );
                     destino = new Coordenada( coordenadas[1] );
 
-                    System.out.println("Origen: " + origen);
-                    System.out.println("Destino: " + destino);
                     vector[0] = origen;
                     vector[1] = destino;
                 } catch (IllegalArgumentException iae) {
