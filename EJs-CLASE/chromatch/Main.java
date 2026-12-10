@@ -46,6 +46,7 @@ public class Main {
 
             if (coordenadas.length != 2) {
                 System.out.println("Deben introducirse dos coordenadas");
+                vector = null;
             }else {
 
                 try {
