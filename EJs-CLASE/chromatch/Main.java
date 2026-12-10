@@ -88,7 +88,9 @@ public class Main {
             try {
                 partida.mostrar();
                 movimiento = leerMovimiento(entrada);
-                System.out.printf("Fichas eliminadas: %d", partida.realizarMovimiento(movimiento[0], movimiento[1])); ;
+                if (movimiento != null) {
+                    System.out.printf("Fichas eliminadas: %d", partida.realizarMovimiento(movimiento[0], movimiento[1]));
+                }
 
 
                 System.out.println();
@@ -99,6 +101,11 @@ public class Main {
 
         }while (movimiento != null && !partida.haFinalizado());
 
+        if (partida.haGanado()) {
+            System.out.println("Felicidades! Has ganado la partida");
+        }else {
+            System.out.println("Lo siento, has perdido.");
+        }
 
 
     }

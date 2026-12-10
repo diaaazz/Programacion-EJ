@@ -86,7 +86,7 @@ public class Partida {
     }
 
     public boolean haGanado() {
-        return puntuacion > objetivo;
+        return puntuacion >= objetivo;
     }
 
     public boolean haFinalizado() {
